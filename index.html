@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como Impressionar na Entrevista de Coordenador de Melhoria Contínua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --g-900: #0d2118;
+      --g-800: #1a3a2a;
+      --g-700: #24503a;
+      --g-500: #2d6a4f;
+      --g-400: #40916c;
+      --g-300: #52b788;
+      --g-100: #d8f3dc;
+      --g-50:  #f0faf3;
+      --gold:     #e9c46a;
+      --gold-mid: #d4a017;
+      --gold-deep:#92701a;
+      --ink:   #0f1c14;
+      --body:  #2c3e35;
+      --muted: #5a7265;
+      --rule:  #dde8e3;
+      --bg:    #f7faf8;
+      --white: #ffffff;
+      --danger-bg: #fef1f1;
+      --danger:    #8b1a1a;
+      --blue-bg:   #eaf1fd;
+      --blue:      #1a4db5;
+      --amber-bg:  #fef9ec;
+      --amber:     #7a5100;
+      --r: 16px;
+      --r-sm: 10px;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,.06), 0 2px 10px rgba(0,0,0,.04);
+      --shadow:    0 2px 8px rgba(0,0,0,.07), 0 6px 24px rgba(0,0,0,.05);
+      --shadow-lg: 0 4px 16px rgba(0,0,0,.09), 0 12px 40px rgba(0,0,0,.07);
+    }
+
+    /* ─── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--body);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display:block; max-width:100%; }
+    a { color: inherit; }
+
+    /* ─── PROGRESS BAR ────────────────────────────────────── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--g-300), var(--gold));
+      z-index: 1000;
+      transition: width .1s linear;
+    }
+
+    /* ─── NAV (desktop sticky sidebar) ───────────────────── */
+    .toc {
+      position: fixed;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+    .toc.visible { opacity: 1; }
+    .toc-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--rule);
+      border: 2px solid var(--rule);
+      cursor: pointer;
+      transition: all .2s ease;
+      position: relative;
+    }
+    .toc-dot:hover, .toc-dot.active {
+      background: var(--g-300);
+      border-color: var(--g-300);
+      transform: scale(1.4);
+    }
+    .toc-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 16px; top: 50%;
+      transform: translateY(-50%);
+      background: var(--g-800);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .toc-dot:hover::after { opacity: 1; }
+    @media (max-width: 1100px) { .toc { display: none; } }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      background: var(--g-900);
+      overflow: hidden;
+      padding: 100px 24px 80px;
+      text-align: center;
+    }
+    /* diagonal ruled grid */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    /* gold accent bar */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 50px;
+      padding: 7px 18px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--g-300);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 22px;
+      letter-spacing: -.02em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,.65);
+      max-width: 580px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,.45);
+      padding: 0 20px;
+    }
+    .hero-meta-item + .hero-meta-item {
+      border-left: 1px solid rgba(255,255,255,.12);
+    }
+    .hero-meta-item strong { color: rgba(255,255,255,.7); font-weight: 600; }
+    @media (max-width: 560px) {
+      .hero-meta-item + .hero-meta-item { border-left: none; padding-top: 6px; }
+      .hero-meta { flex-direction: column; align-items: center; }
+    }
+
+    /* ─── LAYOUT ─────────────────────────────────────────── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ─── COACH INTRO ─────────────────────────────────────── */
+    .coach-card {
+      background: var(--white);
+      border-left: 4px solid var(--g-300);
+      border-radius: 0 var(--r) var(--r) 0;
+      padding: 32px 36px;
+      margin: 48px 0;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .coach-card::before {
+      content: 'Coach';
+      position: absolute;
+      top: -12px; left: 32px;
+      background: var(--g-500);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+    .coach-card p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .coach-card strong { color: var(--g-500); }
+    .coach-card em { font-style: italic; }
+
+    /* ─── SECTIONS ────────────────────────────────────────── */
+    .section { padding: 60px 0 32px; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--g-400);
+      margin-bottom: 12px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 28px; height: 2px;
+      background: var(--g-300);
+      border-radius: 2px;
+    }
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--g-800);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+    }
+    .section-intro {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .divider {
+      height: 1px;
+      background: var(--rule);
+      margin: 56px 0;
+      position: relative;
+    }
+    .divider::after {
+      content: '◆';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      background: var(--bg);
+      color: var(--rule);
+      font-size: 10px;
+      padding: 0 8px;
+    }
+
+    /* ─── REVEAL ANIMATION ────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ─── VAGA BOX ────────────────────────────────────────── */
+    .vaga-box {
+      background: linear-gradient(135deg, var(--g-900) 0%, var(--g-800) 100%);
+      color: var(--white);
+      border-radius: var(--r);
+      padding: 40px 44px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .vaga-box::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(82,183,136,.08);
+    }
+    .vaga-box h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 22px;
+      letter-spacing: .01em;
+    }
+    .vaga-list { list-style: none; display: grid; gap: 14px; }
+    .vaga-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.93rem;
+      line-height: 1.5;
+      opacity: .88;
+    }
+    .vaga-list li::before {
+      content: '';
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(82,183,136,.2);
+      border: 1px solid var(--g-300);
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+    }
+
+    /* ─── HIGHLIGHT BOX ───────────────────────────────────── */
+    .highlight-box {
+      background: var(--amber-bg);
+      border-left: 3px solid var(--gold-mid);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      padding: 18px 22px;
+      margin: 20px 0;
+      font-size: 0.93rem;
+      color: var(--amber);
+      line-height: 1.6;
+    }
+    .highlight-box strong { font-weight: 700; }
+
+    /* ─── INSIGHT ROW ─────────────────────────────────────── */
+    .insight-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 28px 0;
+    }
+    @media (max-width: 600px) { .insight-row { grid-template-columns: 1fr; } }
+    .insight-box {
+      background: var(--white);
+      border-radius: var(--r);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 3px solid var(--g-100);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .insight-box:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: var(--g-300);
+    }
+    .insight-box .num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--g-500);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .insight-box p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ─── CHA GRID ────────────────────────────────────────── */
+    .cha-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 700px) { .cha-grid { grid-template-columns: 1fr; } }
+    .cha-card {
+      background: var(--white);
+      border-radius: var(--r);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid;
+      transition: transform .22s ease, box-shadow .22s ease;
+      cursor: default;
+    }
+    .cha-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .cha-card.conhecimento { border-color: var(--blue); }
+    .cha-card.habilidade   { border-color: var(--g-300); }
+    .cha-card.atitude      { border-color: var(--gold-mid); }
+    .cha-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .cha-card.conhecimento .cha-label { color: var(--blue); }
+    .cha-card.habilidade   .cha-label { color: var(--g-400); }
+    .cha-card.atitude      .cha-label { color: var(--gold-deep); }
+    .cha-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+    .cha-items { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .cha-items li {
+      font-size: 0.875rem;
+      color: var(--muted);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.45;
+    }
+    .cha-items li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--g-300);
+    }
+    .cha-source {
+      margin-top: 16px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-style: italic;
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* ─── QUOTE BLOCK ─────────────────────────────────────── */
+    .quote-block {
+      background: var(--g-50);
+      border-radius: var(--r);
+      padding: 36px 44px 32px;
+      position: relative;
+      margin: 36px 0;
+      border: 1px solid var(--g-100);
+    }
+    .quote-block::before {
+      content: '\201C';
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 7rem;
+      color: var(--g-300);
+      opacity: .25;
+      position: absolute;
+      top: -16px; left: 20px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .quote-block p {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      font-weight: 700;
+      color: var(--g-800);
+      position: relative;
+      z-index: 1;
+      line-height: 1.55;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--g-400);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    /* ─── COMPORTAMENTOS ──────────────────────────────────── */
+    .comportamento-grid { display: grid; gap: 16px; }
+    .comp-item {
+      background: var(--white);
+      border-radius: var(--r);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 18px;
+      align-items: start;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .comp-item:hover {
+      transform: translateX(4px);
+      box-shadow: var(--shadow);
+    }
+    .comp-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--g-50);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      border: 1px solid var(--g-100);
+    }
+    .comp-item h4 {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--g-800);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .comp-item p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+    .comp-tag {
+      display: inline-block;
+      margin-top: 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 50px;
+      background: var(--g-50);
+      color: var(--g-500);
+      border: 1px solid var(--g-100);
+    }
+    @media (max-width: 520px) {
+      .comp-item { grid-template-columns: 1fr; }
+      .comp-icon { width: 44px; height: 44px; }
+    }
+
+    /* ─── STEP CARDS ──────────────────────────────────────── */
+    .interview-steps { display: grid; gap: 20px; }
+    .step {
+      background: var(--white);
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .2s ease;
+    }
+    .step:hover { box-shadow: var(--shadow); }
+    .step-header {
+      background: var(--g-800);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .step-num {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--g-900);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-header h3 {
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .step-body { padding: 22px 28px; }
+    .step-body > p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+    }
+
+    /* ─── DO/DONT ─────────────────────────────────────────── */
+    .do-dont {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 580px) { .do-dont { grid-template-columns: 1fr; } }
+    .do-box, .dont-box {
+      border-radius: var(--r-sm);
+      padding: 16px 18px;
+    }
+    .do-box   { background: var(--g-50); border: 1px solid var(--g-100); }
+    .dont-box { background: var(--danger-bg); border: 1px solid #fad5d5; }
+    .do-box strong   { color: var(--g-500); font-size: 0.8rem; letter-spacing:.05em; }
+    .dont-box strong { color: var(--danger); font-size: 0.8rem; letter-spacing:.05em; }
+    .do-box ul, .dont-box ul {
+      list-style: none;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .do-box li, .dont-box li { font-size: 0.85rem; line-height: 1.45; color: var(--body); }
+    .do-box li::before   { content: '✓ '; color: var(--g-400); font-weight: 700; }
+    .dont-box li::before { content: '✗ '; color: var(--danger); font-weight: 700; }
+
+    /* ─── ADVERSAS ────────────────────────────────────────── */
+    .adversas-list { display: grid; gap: 24px; }
+    .adversa {
+      background: var(--white);
+      border-radius: var(--r);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow .2s ease;
+    }
+    .adversa:hover { box-shadow: var(--shadow); }
+    .adversa-header {
+      background: var(--amber-bg);
+      padding: 20px 28px;
+      border-left: 4px solid var(--gold-mid);
+    }
+    .scenario-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .adversa-header h3 {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      font-family: 'Inter', sans-serif;
+    }
+    .adversa-body { padding: 22px 28px; }
+    .adversa-body .context {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-style: italic;
+      line-height: 1.65;
+    }
+    .response-box {
+      background: var(--g-50);
+      border-radius: var(--r-sm);
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      border: 1px solid var(--g-100);
+    }
+    .response-box strong {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--g-400);
+      margin-bottom: 8px;
+    }
+    .response-box p { font-size: 0.88rem; color: var(--body); line-height: 1.65; }
+    .teoria-ref {
+      background: var(--blue-bg);
+      border-radius: var(--r-sm);
+      padding: 14px 18px;
+      font-size: 0.82rem;
+      color: var(--blue);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.6;
+    }
+    .teoria-ref::before { content: '📚'; flex-shrink: 0; }
+
+    /* ─── PERGUNTAS ───────────────────────────────────────── */
+    .perguntas-grid { display: grid; gap: 18px; }
+    .pergunta-card {
+      background: var(--white);
+      border-radius: var(--r);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      border-left: 3px solid var(--g-300);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .pergunta-card:hover {
+      transform: translateX(3px);
+      box-shadow: var(--shadow);
+      border-color: var(--g-400);
+    }
+    .pergunta-card .q {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--g-800);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .pergunta-card .q::before { content: '\201C'; color: var(--g-300); font-size: 1.2em; }
+    .pergunta-card .q::after  { content: '\201D'; color: var(--g-300); font-size: 1.2em; }
+    .resposta-modelo {
+      background: var(--bg);
+      border-radius: var(--r-sm);
+      padding: 16px 18px;
+      font-size: 0.875rem;
+      color: var(--muted);
+      border: 1px solid var(--rule);
+    }
+    .resposta-modelo strong {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--g-400);
+      margin-bottom: 8px;
+    }
+    .resposta-modelo p { font-style: italic; line-height: 1.65; }
+
+    /* ─── CHECKLIST ───────────────────────────────────────── */
+    .checklist {
+      background: linear-gradient(135deg, var(--g-900) 0%, var(--g-800) 100%);
+      border-radius: 20px;
+      padding: 48px 44px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .checklist::before {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(82,183,136,.06);
+    }
+    .checklist .section-label { color: var(--gold); }
+    .checklist .section-label::before { background: var(--gold); }
+    .checklist h2 {
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      position: relative;
+    }
+    .check-item {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+      user-select: none;
+    }
+    .check-item:hover { background: rgba(255,255,255,.1); }
+    .check-item.checked {
+      background: rgba(82,183,136,.12);
+      border-color: rgba(82,183,136,.4);
+      color: rgba(255,255,255,.6);
+      text-decoration: line-through;
+      text-decoration-color: rgba(82,183,136,.5);
+    }
+    .check-box {
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      border: 2px solid rgba(82,183,136,.5);
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s ease;
+      font-size: 12px;
+    }
+    .check-item.checked .check-box {
+      background: var(--g-300);
+      border-color: var(--g-300);
+      color: var(--g-900);
+    }
+    .check-item.checked .check-box::after { content: '✓'; font-weight: 700; }
+
+    /* ─── FINAL QUOTE / CLOSER ────────────────────────────── */
+    .closing-quote {
+      background: var(--white);
+      border-radius: var(--r);
+      padding: 40px 44px;
+      margin: 40px 0;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--rule);
+      text-align: center;
+      position: relative;
+    }
+    .closing-quote::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--g-300), var(--gold), var(--g-300));
+      border-radius: var(--r) var(--r) 0 0;
+    }
+    .closing-quote p {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      font-weight: 700;
+      color: var(--g-800);
+      line-height: 1.5;
+      max-width: 640px;
+      margin: 0 auto 16px;
+    }
+    .closing-quote cite {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--g-900);
+      color: rgba(255,255,255,.4);
+      padding: 40px 28px;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      text-align: center;
+    }
+    footer strong { color: var(--gold); font-weight: 600; }
+    .footer-disciplines {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      opacity: .65;
+    }
+    .footer-legal {
+      margin-top: 18px;
+      font-size: 0.72rem;
+      opacity: .35;
+    }
+    .footer-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .footer-dots span {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+    }
+    .footer-dots span:nth-child(2) { background: var(--gold); opacity: .5; }
+
+    /* ─── SCROLLBAR ───────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--g-300); border-radius: 3px; }
+
+    @media (max-width: 640px) {
+      .step-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .vaga-box { padding: 28px 24px; }
+      .checklist { padding: 32px 24px; }
+      .closing-quote { padding: 30px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div id="progress-bar"></div>
+
+<!-- TOC dots -->
+<nav class="toc" id="toc" aria-label="Navegação por seções">
+  <div class="toc-dot" data-section="vaga"          data-label="A Vaga"></div>
+  <div class="toc-dot" data-section="cha"           data-label="CHA"></div>
+  <div class="toc-dot" data-section="comportamentos" data-label="Comportamentos"></div>
+  <div class="toc-dot" data-section="entrevista"    data-label="Entrevista"></div>
+  <div class="toc-dot" data-section="adversas"      data-label="Cenários"></div>
+  <div class="toc-dot" data-section="perguntas"     data-label="Perguntas"></div>
+  <div class="toc-dot" data-section="checklist"     data-label="Checklist"></div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Guia do Coach · Vaga Cocal</div>
+    <h1>Como <em>Impressionar</em> na<br/>Entrevista de Coordenador<br/>de Melhoria Contínua</h1>
+    <p class="hero-sub">Um guia baseado em ciência comportamental e gestão de pessoas para você chegar preparado — não apenas qualificado.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>🎓</strong> MBA USP/Esalq — Gestão de Pessoas</div>
+      <div class="hero-meta-item"><strong>🏭</strong> Vaga Cocal · Setor Sucroenergético</div>
+      <div class="hero-meta-item"><strong>📅</strong> 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COACH INTRO ───────────────────────────────────────── -->
+<div class="container">
+  <div class="coach-card reveal">
+    <p>Você chegou até aqui porque essa vaga importa. Coordenador de Melhoria Contínua e Produtividade na Cocal não é uma posição técnica com título bonito — é um cargo de <strong>liderança real, com cobrança real</strong>. Você vai liderar analistas, defender orçamento, entregar resultado e, ao mesmo tempo, desenvolver pessoas. Este guia foi construído com base no que gestão de pessoas <em>de verdade</em> ensina sobre liderança, motivação, conflito, cultura e desenvolvimento. Não é receita pronta — é <strong>mapa para um profissional que quer pensar como coordenador antes mesmo de sentar na cadeira.</strong></p>
+  </div>
+</div>
+
+<!-- ── SEÇÃO 1: A VAGA ───────────────────────────────────── -->
+<div class="container" id="vaga">
+  <section class="section">
+    <span class="section-label">Contexto</span>
+    <h2 class="reveal">O que a Cocal está realmente buscando</h2>
+    <p class="section-intro reveal reveal-delay-1">Antes de preparar respostas, entenda a demanda. A vaga não é só técnica — ela exige uma combinação rara: <strong>método + liderança + resultado</strong>.</p>
+
+    <div class="vaga-box reveal reveal-delay-2">
+      <h3>⚙️ Responsabilidades-chave da vaga</h3>
+      <ul class="vaga-list">
+        <li>Coordenar iniciativas de produtividade associadas à gestão de resultados, aplicando métodos de referência</li>
+        <li>Planejar, conduzir ou apoiar projetos de melhoria contínua: Gerenciamento da Rotina, Desdobramento de Diretrizes, TPS e Lean Six Sigma</li>
+        <li>Experiência em desenvolvimento de equipes e programas de melhoria: Kaizen, Six Sigma, Gerenciamento da Rotina, Gestão de Desempenho e Plano de Metas</li>
+        <li>Excel avançado, Power BI e ferramentas analíticas similares</li>
+      </ul>
+    </div>
+
+    <div class="highlight-box reveal">
+      <strong>O que a vaga não diz, mas a empresa quer saber:</strong> você consegue equilibrar a pressão por resultado com o desenvolvimento do time? Consegue influenciar sem autoridade? E quando o método encontra resistência cultural, o que você faz?
+    </div>
+
+    <div class="insight-row">
+      <div class="insight-box reveal reveal-delay-1">
+        <div class="num">3</div>
+        <p>Dimensões cobradas: Resultado, Orçamento e Desenvolvimento de Pessoas</p>
+      </div>
+      <div class="insight-box reveal reveal-delay-2">
+        <div class="num">5+</div>
+        <p>Metodologias que devem ser dominadas (TPS, LSS, GR, DD, Kaizen)</p>
+      </div>
+      <div class="insight-box reveal reveal-delay-3">
+        <div class="num">100%</div>
+        <p>Das vagas desse nível avaliam <em>como</em> você lida com pessoas — não só o método</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── SEÇÃO 2: CHA ──────────────────────────────────────── -->
+  <section class="section" id="cha">
+    <span class="section-label">Framework CHA</span>
+    <h2 class="reveal">Conhecimentos, Habilidades e Atitudes do Coordenador</h2>
+    <p class="section-intro reveal reveal-delay-1">A disciplina <em>Liderança na Era das Competências</em> (USP/Esalq) ensina que o líder do século XXI é avaliado pelo <strong>CHA</strong> — o que sabe, o que faz e como age. Para essa vaga, o CHA é específico.</p>
+
+    <div class="cha-grid">
+      <div class="cha-card conhecimento reveal">
+        <div class="cha-label">C — Conhecimentos</div>
+        <h3>O que você precisa saber</h3>
+        <ul class="cha-items">
+          <li>TPS, Lean Manufacturing e os 8 desperdícios</li>
+          <li>Lean Six Sigma (DMAIC, DMADV, controle estatístico)</li>
+          <li>Gerenciamento da Rotina (PDCA, padronização, anomalias)</li>
+          <li>Desdobramento de Diretrizes (Hoshin Kanri / GPD)</li>
+          <li>Gestão de Desempenho: conceito, elementos, tendências</li>
+          <li>Ferramentas analíticas: Excel, Power BI, Minitab</li>
+          <li>Teorias motivacionais (Maslow, Herzberg, McClelland, ERG)</li>
+          <li>Estilos de liderança situacional</li>
+        </ul>
+        <p class="cha-source">Referências: Falconi, TPS Toyota, Slides Avaliação de Desempenho — USP/Esalq</p>
+      </div>
+      <div class="cha-card habilidade reveal reveal-delay-1">
+        <div class="cha-label">H — Habilidades</div>
+        <h3>O que você precisa saber fazer</h3>
+        <ul class="cha-items">
+          <li>Conduzir e facilitar eventos Kaizen</li>
+          <li>Analisar dados e transformar em decisão (Des = f(C, M, A))</li>
+          <li>Construir e desdobrar indicadores (KPIs em cascata)</li>
+          <li>Dar feedback estruturado e difícil</li>
+          <li>Facilitar grupos em conflito (mediação de conversas difíceis)</li>
+          <li>Desenvolver analistas por coaching e mentoring</li>
+          <li>Elaborar e defender orçamento de projetos</li>
+          <li>Comunicar resultados para diferentes níveis hierárquicos</li>
+        </ul>
+        <p class="cha-source">Referências: Slides Gestão de Conflitos, Coaching e Mentoring, Poder e Influência — USP/Esalq</p>
+      </div>
+      <div class="cha-card atitude reveal reveal-delay-2">
+        <div class="cha-label">A — Atitudes</div>
+        <h3>Como você precisa se comportar</h3>
+        <ul class="cha-items">
+          <li>Orientação para resultado <em>com método</em>, não só urgência</li>
+          <li>Curiosidade genuína pelo processo e pela pessoa</li>
+          <li>Tolerância a conflitos (não fuga, não confronto — mediação)</li>
+          <li>Comprometimento afetivo — não apenas presença física</li>
+          <li>Autoconhecimento e inteligência emocional sob pressão</li>
+          <li>Humildade para ouvir a operação antes de propor solução</li>
+          <li>Consistência: o mesmo padrão de exigência para todos</li>
+        </ul>
+        <p class="cha-source">Referências: Slides Comprometimento, IE, Comportamento Organizacional — USP/Esalq</p>
+      </div>
+    </div>
+
+    <div class="quote-block reveal">
+      <p>O desempenho é função de três variáveis: Capacidade, Motivação e Ambiente. Des = f(C, M, A). Como coordenador, você é responsável pelos três — não apenas pelo C.</p>
+      <cite>— Slides Motivação e Liderança, Prof.ª Adriana Caldana, USP/Esalq</cite>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── SEÇÃO 3: COMPORTAMENTOS ───────────────────────────── -->
+  <section class="section" id="comportamentos">
+    <span class="section-label">Comportamentos Esperados</span>
+    <h2 class="reveal">O que você vai precisar demonstrar no dia a dia</h2>
+    <p class="section-intro reveal reveal-delay-1">Competências no papel são estáticas. O que a entrevista — e o empregador — avaliam são comportamentos: como você age quando as coisas ficam difíceis.</p>
+
+    <div class="comportamento-grid">
+      <div class="comp-item reveal">
+        <div class="comp-icon">🎯</div>
+        <div>
+          <h4>Liderar com Dados, Decidir com Método</h4>
+          <p>Você será cobrado por metas. Um coordenador de MC não pode tomar decisão por intuição — precisa de indicadores, análise de causa raiz e PDCA estruturado. A disciplina de Gestão por Desempenho (USP/Esalq) reforça: <em>a finalidade do processo de GD é orientar comportamentos futuros, não punir passado.</em></p>
+          <span class="comp-tag">Orientação para Resultado</span>
+        </div>
+      </div>
+      <div class="comp-item reveal">
+        <div class="comp-icon">🧠</div>
+        <div>
+          <h4>Motivar o Time com Fatores Intrínsecos</h4>
+          <p>Herzberg ensina que salário e benefícios <em>evitam insatisfação</em>, mas não criam motivação. O que motiva analistas de MC são: reconhecimento, autonomia, desafio e conteúdo do trabalho. Como coordenador, sua função é criar condições para que o trabalho seja motivador por si mesmo.</p>
+          <span class="comp-tag">Motivação &amp; Engajamento</span>
+        </div>
+      </div>
+      <div class="comp-item reveal">
+        <div class="comp-icon">🌊</div>
+        <div>
+          <h4>Gerir Conflitos como Fonte de Inovação</h4>
+          <p>A pesquisa do Center for Creative Leadership (CCL) aponta que <em>construir relações colaborativas</em> é uma das 5 competências mais importantes da liderança. Conflitos velados têm custo alto: comprometem relações, emperram processos e geram desperdício. Saber nomear e transformar conflitos é diferencial.</p>
+          <span class="comp-tag">Inteligência Relacional</span>
+        </div>
+      </div>
+      <div class="comp-item reveal">
+        <div class="comp-icon">🔄</div>
+        <div>
+          <h4>Navegar Mudanças com Visão Sistêmica</h4>
+          <p>O professor Gerolamo (USP) destaca: <em>"Pessoas são seres emocionais e comportamentais, não apenas lógicos."</em> Transformar hábitos exige envolver as pessoas "de corpo e alma" — não apenas comunicar o quê mudar, mas criar condições emocionais para o novo comportamento se instalar.</p>
+          <span class="comp-tag">Gestão da Mudança</span>
+        </div>
+      </div>
+      <div class="comp-item reveal">
+        <div class="comp-icon">🌱</div>
+        <div>
+          <h4>Desenvolver Analistas com Intencionalidade</h4>
+          <p>Há uma diferença concreta entre <strong>Coaching</strong> (foco no resultado atual, curto prazo), <strong>Mentoring</strong> (foco no futuro, valores, carreira) e <strong>Counseling</strong> (decisões importantes, crise). Como coordenador, você usa as três — saber quando usar cada uma é o que separa um gestor de um líder.</p>
+          <span class="comp-tag">Desenvolvimento de Pessoas</span>
+        </div>
+      </div>
+      <div class="comp-item reveal">
+        <div class="comp-icon">⚡</div>
+        <div>
+          <h4>Influenciar sem Autoridade Hierárquica</h4>
+          <p>A professora Talita Cordeiro (USP/Esalq) classifica o poder em 5 bases: legítimo, coercitivo, de recompensa, de competência e de referência. Na área de MC, você raramente tem poder coercitivo sobre outras áreas — seu poder é de competência e referência. Construir esses dois é estratégico desde o primeiro dia.</p>
+          <span class="comp-tag">Poder &amp; Influência</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── SEÇÃO 4: GUIA DE ENTREVISTA ───────────────────────── -->
+  <section class="section" id="entrevista">
+    <span class="section-label">Guia Prático</span>
+    <h2 class="reveal">Como Impressionar em Cada Etapa da Entrevista</h2>
+    <p class="section-intro reveal reveal-delay-1">A entrevista não é um teste de memória — é uma simulação de como você pensa. Cada resposta deve mostrar que você age como coordenador, não como analista sênior.</p>
+
+    <div class="interview-steps">
+      <div class="step reveal">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <h3>Abertura: Apresentação de 2 Minutos</h3>
+        </div>
+        <div class="step-body">
+          <p>Não recite o currículo. Construa uma narrativa de <strong>impacto → aprendizado → próxima missão</strong>. O recrutador quer saber: qual é o seu modelo mental? O que você prioriza?</p>
+          <div class="do-dont">
+            <div class="do-box">
+              <strong>✔ Faça isso</strong>
+              <ul>
+                <li>Conecte sua trajetória ao problema da vaga</li>
+                <li>Cite um resultado em número: "Reduzimos em X%..."</li>
+                <li>Demonstre que sabe o que é MC em setor sucroalcooleiro</li>
+                <li>Termine com: por que a Cocal agora</li>
+              </ul>
+            </div>
+            <div class="dont-box">
+              <strong>✗ Evite isso</strong>
+              <ul>
+                <li>Cronologia de empresas sem contexto</li>
+                <li>"Trabalho bem em equipe e sou proativo"</li>
+                <li>Falar mais de 3 minutos sem ser interrompido</li>
+                <li>Mencionar o cargo sem mencionar a responsabilidade</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <h3>Demonstrar Conhecimento Técnico sem Parecer Manual</h3>
+        </div>
+        <div class="step-body">
+          <p>O entrevistador já sabe que você conhece as ferramentas — você passou a triagem. O que ele quer ver é: <em>você tem julgamento?</em> Sabe quando usar o método certo para o problema certo?</p>
+          <div class="do-dont">
+            <div class="do-box">
+              <strong>✔ Faça isso</strong>
+              <ul>
+                <li>Explique <em>por que</em> escolheu DMAIC vs PDCA em um caso real</li>
+                <li>Mostre que conhece as limitações de cada metodologia</li>
+                <li>Conecte indicadores operacionais ao resultado financeiro</li>
+                <li>Cite como desdobrou uma diretriz até o chão de fábrica</li>
+              </ul>
+            </div>
+            <div class="dont-box">
+              <strong>✗ Evite isso</strong>
+              <ul>
+                <li>Listar ferramentas sem contexto de uso</li>
+                <li>Defender que "sempre uso DMAIC para tudo"</li>
+                <li>Não conseguir explicar o resultado financeiro do projeto</li>
+                <li>Omitir que o projeto não funcionou de primeira</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <h3>Demonstrar Liderança: Casos com STAR + Learning</h3>
+        </div>
+        <div class="step-body">
+          <p>Use o método <strong>STAR</strong> (Situação → Tarefa → Ação → Resultado) nas respostas comportamentais. Mas vá além: adicione o <strong>Learning</strong> — o que você aprendeu. Isso sinaliza maturidade.</p>
+          <div class="do-dont">
+            <div class="do-box">
+              <strong>✔ Faça isso</strong>
+              <ul>
+                <li>Situação: contextualize o desafio em 2 frases</li>
+                <li>Ação: seja o protagonista, não o time</li>
+                <li>Resultado: número real, mesmo que relativo</li>
+                <li>Aprendizado: o que você faria diferente</li>
+              </ul>
+            </div>
+            <div class="dont-box">
+              <strong>✗ Evite isso</strong>
+              <ul>
+                <li>"O time fez..." (você sumiu da história)</li>
+                <li>Resultado vago: "melhorou bastante"</li>
+                <li>Omitir o que deu errado — transparência gera confiança</li>
+                <li>Casos sem aprendizado = sinaliza estagnação</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-header">
+          <div class="step-num">4</div>
+          <h3>Gestão de Pessoas: Como Você Desenvolve Analistas</h3>
+        </div>
+        <div class="step-body">
+          <p>Essa é a parte que a maioria dos candidatos técnicos falha. Saber fazer MC não é suficiente — o recrutador quer saber se você consegue <strong>ensinar, cobrar e motivar</strong> uma equipe ao mesmo tempo.</p>
+          <div class="do-dont">
+            <div class="do-box">
+              <strong>✔ Faça isso</strong>
+              <ul>
+                <li>Descreva como você individualiza o desenvolvimento</li>
+                <li>Cite um analista que evoluiu por sua liderança</li>
+                <li>Explique como dá feedback difícil com método</li>
+                <li>Mostre como equilibra autonomia e controle</li>
+              </ul>
+            </div>
+            <div class="dont-box">
+              <strong>✗ Evite isso</strong>
+              <ul>
+                <li>"Prefiro um time sênior que já sabe o que fazer"</li>
+                <li>Não ter um exemplo de desenvolvimento de alguém</li>
+                <li>Confundir cobrar resultado com microgerenciar</li>
+                <li>Não saber a diferença entre coaching e mentoring</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-header">
+          <div class="step-num">5</div>
+          <h3>Fechar com Perguntas que Demonstram Senioridade</h3>
+        </div>
+        <div class="step-body">
+          <p>Quem não tem perguntas parece desinteressado. Quem faz perguntas inteligentes demonstra que já está pensando como coordenador. As perguntas certas encerram a entrevista com autoridade.</p>
+          <div class="do-dont">
+            <div class="do-box">
+              <strong>✔ Perguntas poderosas</strong>
+              <ul>
+                <li>"Qual o maior obstáculo cultural que a área enfrenta hoje?"</li>
+                <li>"Como é feito o desdobramento de metas até o time de MC?"</li>
+                <li>"Qual o perfil dos analistas que estarei liderando?"</li>
+                <li>"Como MC se conecta ao planejamento estratégico da Cocal?"</li>
+              </ul>
+            </div>
+            <div class="dont-box">
+              <strong>✗ Perguntas que enfraquecem</strong>
+              <ul>
+                <li>"Quais são os benefícios?" (primeira entrevista)</li>
+                <li>"Qual o salário?" (antes de fazer oferta)</li>
+                <li>"Quando saberei o resultado?" (demonstra ansiedade)</li>
+                <li>Não fazer nenhuma pergunta</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── SEÇÃO 5: SITUAÇÕES ADVERSAS ───────────────────────── -->
+  <section class="section" id="adversas">
+    <span class="section-label">Situações Reais</span>
+    <h2 class="reveal">Cenários Adversos e Como Respondê-los</h2>
+    <p class="section-intro reveal reveal-delay-1">Todo coordenador de MC enfrentará esses cenários. Mostrar que você já pensou sobre eles — e tem um plano — é o que diferencia sênior de coordenador.</p>
+
+    <div class="adversas-list">
+
+      <div class="adversa reveal">
+        <div class="adversa-header">
+          <span class="scenario-tag">Cenário 01 · Orçamento &amp; Resultado</span>
+          <h3>"Seu projeto de MC foi cortado no meio — a diretoria priorizou outro investimento. O time está desmotivado."</h3>
+        </div>
+        <div class="adversa-body">
+          <p class="context">Situação real: você planejou um projeto de 6 meses, comunicou ao time, começaram. Na metade, o orçamento foi realocado. Seus analistas perderam o ânimo e você tem que manter o ritmo.</p>
+          <div class="response-box">
+            <strong>Como agir como coordenador</strong>
+            <p><strong>Curto prazo:</strong> Reconheça o impacto com o time — transparência gera confiança. Não minimize. <strong>Médio prazo:</strong> Identifique o que pode ser salvo e o que gera resultado mesmo sem o investimento original (kaizen de baixo custo, padronização do que já funciona). <strong>Liderança:</strong> Mostre que resultado não depende de recurso, depende de método e comprometimento do time.</p>
+          </div>
+          <div class="teoria-ref">
+            Teoria de Herzberg: falta de recurso é fator higiênico — cria insatisfação, mas não zera a motivação intrínseca. Seu papel é acionar os motivadores internos: autonomia, desafio, significado. (Slides Motivação e Liderança, USP/Esalq)
+          </div>
+        </div>
+      </div>
+
+      <div class="adversa reveal">
+        <div class="adversa-header">
+          <span class="scenario-tag">Cenário 02 · Desenvolvimento de Pessoas</span>
+          <h3>"Um analista do seu time não entrega — tecnicamente competente, mas resistente à mudança e desmotivado."</h3>
+        </div>
+        <div class="adversa-body">
+          <p class="context">Ele tem o conhecimento. Faz o básico. Mas não vai além, questiona tudo e influencia negativamente o restante do time. RH já foi acionado, sem resultado.</p>
+          <div class="response-box">
+            <strong>Como agir como coordenador</strong>
+            <p><strong>1) Diagnóstico antes de julgamento:</strong> Investigue o que sustenta esse comportamento — é carga excessiva? Falta de propósito? Desalinhamento de carreira? <strong>2) Conversa estruturada:</strong> Use ferramentas de counseling — apresente as opções de caminhos sem julgamento, crie espaço para ele falar. <strong>3) Acordo de expectativas:</strong> Formalize o que é esperado, com prazo e critério de avaliação. <strong>4) Se não mudar:</strong> A gestão de desempenho existe para isso — não como punição, mas como processo legítimo de alinhamento.</p>
+          </div>
+          <div class="teoria-ref">
+            "Permanecer na organização não é suficiente — o que importa é o comprometimento afetivo." Profª Ana Carolina Rodrigues, Slides Comprometimento, USP/Esalq. Comprometimento de continuação (fico porque não tenho opção) é diferente de comprometimento afetivo (fico porque quero).
+          </div>
+        </div>
+      </div>
+
+      <div class="adversa reveal">
+        <div class="adversa-header">
+          <span class="scenario-tag">Cenário 03 · Cultura &amp; Resistência</span>
+          <h3>"O gerente de produção bloqueia a implementação do novo padrão operacional — 'aqui sempre foi assim'."</h3>
+        </div>
+        <div class="adversa-body">
+          <p class="context">Você mapeou o processo, demonstrou o ganho, apresentou o novo POP. O gerente de produção, com 15 anos de empresa e poder de referência enorme, resiste. Seu time olha para você esperando uma saída.</p>
+          <div class="response-box">
+            <strong>Como agir como coordenador</strong>
+            <p><strong>Primeiro, entenda o mapa de poder:</strong> Esse gerente tem poder de referência e poder legítimo — confrontá-lo diretamente é perda. <strong>Estratégia:</strong> Use poder de competência — apresente dados que ele não pode ignorar. Convide-o a ser parte da solução ("sua experiência é fundamental para validar esse padrão"). Construa sua base de influência através dele, não apesar dele. <strong>Se o bloqueio continuar:</strong> Escale com dados, não com emoção. Leve o caso para a liderança com ROI claro.</p>
+          </div>
+          <div class="teoria-ref">
+            "Poder de competência: você conquista quando outros reconhecem seu julgamento em determinados assuntos." Profª Talita Cordeiro, Slides Poder e Influência, USP/Esalq. Em MC, é o seu principal ativo — construa-o deliberadamente.
+          </div>
+        </div>
+      </div>
+
+      <div class="adversa reveal">
+        <div class="adversa-header">
+          <span class="scenario-tag">Cenário 04 · Conflito na Equipe</span>
+          <h3>"Dois analistas do time estão em conflito aberto — disputam protagonismo e paralisam reuniões."</h3>
+        </div>
+        <div class="adversa-body">
+          <p class="context">O conflito começou por divergência técnica, virou pessoal. As reuniões ficaram improdutivas. O restante do time se divide em "lados" informais.</p>
+          <div class="response-box">
+            <strong>Como agir como coordenador</strong>
+            <p><strong>Conflito velado tem custo alto</strong> — emperram processos, comprometem relações e geram desperdício. Não ignore. <strong>Passo 1:</strong> Conversas individuais para entender as perspectivas sem julgamento. <strong>Passo 2:</strong> Conversa conjunta estruturada com foco no problema, não nas pessoas — use CNV (Comunicação Não-Violenta): observação → sentimento → necessidade → pedido. <strong>Passo 3:</strong> Redefina papéis e entregas para reduzir zona de sobreposição e competição.</p>
+          </div>
+          <div class="teoria-ref">
+            "Equipes que se desenvolvem vivenciam espirais de conexão–caos–consciência. Para evitar o caos destrutivo, é preciso enfrentar conversas difíceis." Profª Adriana Sonnewend, Slides Gestão de Conflitos, USP/Esalq.
+          </div>
+        </div>
+      </div>
+
+      <div class="adversa reveal">
+        <div class="adversa-header">
+          <span class="scenario-tag">Cenário 05 · Pressão por Resultado</span>
+          <h3>"Sua liderança quer resultado em 90 dias. Você sabe que o problema exige 6 meses de trabalho estruturado."</h3>
+        </div>
+        <div class="adversa-body">
+          <p class="context">A diretoria está pressionada. O projeto de melhoria tem complexidade real. Você, como novo coordenador, precisa entregar resultado sem comprometer a sustentabilidade da mudança.</p>
+          <div class="response-box">
+            <strong>Como agir como coordenador</strong>
+            <p><strong>Não capitule, mas não confronte:</strong> Separe o problema em camadas — o que pode ser entregue em 90 dias (quick wins, padronização do que já funciona, eliminação de desperdícios óbvios) e o que exige o tempo correto. <strong>Linguagem da liderança:</strong> Fale em ROI e risco. "Em 90 dias entrego X de ganho. Se forçarmos o resultado completo em 90 dias, o risco de regressão é Y." <strong>Construa credibilidade:</strong> Entregue o quick win com excelência e use como alavanca para o projeto mais longo.</p>
+          </div>
+          <div class="teoria-ref">
+            Gestão da Mudança (Prof. Gerolamo, USP/Esalq): transformar hábitos requer tempo e envolvimento das pessoas. Resultados impostos sem mudança de cultura regridem. A velocidade da mudança deve ser calibrada ao tempo de assimilação das pessoas.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── SEÇÃO 6: PERGUNTAS DIFÍCEIS ────────────────────────── -->
+  <section class="section" id="perguntas">
+    <span class="section-label">Perguntas da Entrevista</span>
+    <h2 class="reveal">As Perguntas que Vão Testar Você — e Como Responder</h2>
+    <p class="section-intro reveal reveal-delay-1">Essas são as perguntas que separam candidatos técnicos de candidatos prontos para coordenar.</p>
+
+    <div class="perguntas-grid">
+
+      <div class="pergunta-card reveal">
+        <div class="q">Como você equilibra a cobrança por resultado com o desenvolvimento de pessoas?</div>
+        <div class="resposta-modelo">
+          <strong>Modelo de resposta</strong>
+          <p>"Entendo que resultado e desenvolvimento não são opostos — são interdependentes. Quando desenvolvo um analista, ele entrega mais resultado e de forma mais autônoma. Na prática, estabeleço expectativas claras de entrega, acompanho com frequência (não microgerencio) e uso os erros como momento de aprendizagem, não punição. A meta do time é real e inegociável — mas como chegamos lá é negociável dentro dos limites do método."</p>
+        </div>
+      </div>
+
+      <div class="pergunta-card reveal">
+        <div class="q">Você já teve que implementar uma mudança que o time não queria? Como fez?</div>
+        <div class="resposta-modelo">
+          <strong>Modelo de resposta</strong>
+          <p>"Sim. O primeiro passo sempre é entender o 'por que não'. Resistência raramente é por má vontade — quase sempre é por falta de informação, medo do desconhecido ou experiências ruins anteriores. Envolver o time no diagnóstico e no desenho da solução reduz a resistência dramaticamente, porque transforma quem era 'alvo' da mudança em 'protagonista'. O que não faço é impor a mudança e esperar adesão."</p>
+        </div>
+      </div>
+
+      <div class="pergunta-card reveal">
+        <div class="q">Como você prioriza projetos de MC quando a empresa tem mais problemas do que recursos?</div>
+        <div class="resposta-modelo">
+          <strong>Modelo de resposta</strong>
+          <p>"Uso uma matriz de priorização com dois eixos: impacto no resultado estratégico × facilidade de implementação. Quick wins de alto impacto e baixa complexidade entram primeiro — geram credibilidade e recurso para os projetos maiores. Para os projetos complexos, aplico o Desdobramento de Diretrizes para garantir que estamos trabalhando no que a estratégia do negócio prioriza, não só no que operacionalmente incomoda."</p>
+        </div>
+      </div>
+
+      <div class="pergunta-card reveal">
+        <div class="q">Como você lida quando percebe que seu time não está comprometido com o programa de MC?</div>
+        <div class="resposta-modelo">
+          <strong>Modelo de resposta</strong>
+          <p>"Primeiro, diferencio falta de comprometimento de falta de entendimento. Às vezes o time não está engajado porque não vê sentido — e isso é minha responsabilidade como líder, não um defeito deles. Trabalho o 'porquê antes do como': por que esse projeto importa para o negócio? Para eles? Conectar MC ao propósito e ao impacto real transforma engajamento muito mais do que processos de gestão por si só."</p>
+        </div>
+      </div>
+
+      <div class="pergunta-card reveal">
+        <div class="q">Qual a diferença entre gerenciar e liderar? Como você aplica isso na prática?</div>
+        <div class="resposta-modelo">
+          <strong>Modelo de resposta</strong>
+          <p>"Gerenciar é garantir que os processos aconteçam — plano, execução, controle. Liderar é criar as condições para que as pessoas queiram executar bem. Na prática: gerencio indicadores, prazos e padrões. Lidero quando estou num one-on-one entendendo o que motiva cada analista, quando tomo uma decisão impopular mas justa, quando reconheço publicamente quem entregou algo difícil. Os dois são necessários — mas a maioria dos coordenadores só gerencia."</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── CHECKLIST FINAL ────────────────────────────────────── -->
+  <section class="section" id="checklist">
+    <div class="checklist reveal">
+      <span class="section-label">Checklist Final</span>
+      <h2>Antes de Entrar na Sala de Entrevista</h2>
+      <div class="checklist-grid">
+        <div class="check-item" onclick="this.classList.toggle('checked')">
+          <div class="check-box"></div><span>Pesquisei a Cocal: histórico, resultados, cultura, ESG</span>
+        </div>
+        <div class="check-item" onclick="this.classList.toggle('checked')">
+          <div class="check-box"></div><span>Tenho 3 casos STAR com resultado em número</span>
+        </div>
+        <div class="check-item" onclick="this.classList.toggle('checked')">
+          <div class="check-box"></div><span>Sei explicar o ROI de pelo menos 2 projetos de MC</span>
+        </div>
+        <div class="check-item" onclick="this.classList.toggle('checked')">
+          <div class="check-box"></div><span>Tenho um exemplo de desenvolvimento de analista</span>
+        </div>
+        <div class="check-item" onclick="this.classList.toggle('checked')">
+          <div class="check-box"></div><span>Sei a diferença entre GR, DD e TPS e quando usar cada um</span>
+        </div>
+        <div class="check-item" onclick="this.classList.toggle('checked')">
+          <div class="check-box"></div><span>Preparei 4 perguntas inteligentes para fazer</span>
+        </div>
+        <div class="check-item" onclick="this.classList.toggle('checked')">
+          <div class="check-box"></div><span>Tenho um exemplo de conflito que gerei e resolvi</span>
+        </div>
+        <div class="check-item" onclick="this.classList.toggle('checked')">
+          <div class="check-box"></div><span>Sei articular meu estilo de liderança com exemplos concretos</span>
+        </div>
+        <div class="check-item" onclick="this.classList.toggle('checked')">
+          <div class="check-box"></div><span>Conheço o setor sucroenergético e seus desafios de produtividade</span>
+        </div>
+        <div class="check-item" onclick="this.classList.toggle('checked')">
+          <div class="check-box"></div><span>Dormi bem, estou hidratado, chego 15 min antes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CLOSING QUOTE ──────────────────────────────────────── -->
+  <div class="closing-quote reveal" style="margin-bottom: 56px;">
+    <p>A diferença entre um candidato qualificado e um candidato memorável é simples: o qualificado fala sobre o que já fez. O memorável demonstra como pensa sobre o que vai fazer.</p>
+    <cite>— Princípio do Coach</cite>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-dots">
+    <span></span><span></span><span></span>
+  </div>
+  <p>Conteúdo baseado nos <strong>Slides MBA USP/Esalq — Gestão de Pessoas</strong></p>
+  <p class="footer-disciplines">
+    Liderança e Motivação · Poder e Influência · Gestão de Conflitos · Gestão da Mudança<br/>
+    Avaliação de Desempenho · Coaching e Mentoring · Cultura Organizacional · Comportamento Organizacional · Comprometimento Organizacional
+  </p>
+  <p class="footer-legal">Material produzido para fins educacionais e de desenvolvimento profissional · 2025</p>
+</footer>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────── -->
+<script>
+  /* Progress bar */
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = pct + '%';
+  }, { passive: true });
+
+  /* Scroll reveal */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* TOC — show after hero, track active section */
+  const toc     = document.getElementById('toc');
+  const sections = Array.from(document.querySelectorAll('[id]'))
+    .filter(el => toc.querySelector(`[data-section="${el.id}"]`));
+  const dots    = Array.from(toc.querySelectorAll('.toc-dot'));
+
+  const heroH = document.querySelector('.hero').offsetHeight;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    toc.classList.toggle('visible', y > heroH * 0.6);
+
+    let active = sections[0];
+    for (const s of sections) {
+      if (y >= s.offsetTop - 200) active = s;
+    }
+    dots.forEach(d => {
+      d.classList.toggle('active', d.dataset.section === active?.id);
+    });
+  }, { passive: true });
+
+  dots.forEach(d => {
+    d.addEventListener('click', () => {
+      const target = document.getElementById(d.dataset.section);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
